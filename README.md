@@ -1,7 +1,9 @@
 # ai-hub-open — скиллы для рекламы в Claude
 
 Шесть скиллов, которые ведут работу маркетолога от стратегии до запуска и аудита рекламы.
-Ниже — установка в Claude Desktop по шагам, список скиллов — [после неё](#что-внутри).
+Ниже — установка в Claude Desktop по шагам. Если вы работаете в Claude Code в терминале, вам нужны
+[команды](#claude-code-в-терминале), а в claude.ai в браузере или на бесплатном тарифе скиллы ставятся
+[архивом](#архивом). Список скиллов — [в разделе «Что внутри»](#что-внутри).
 
 ## Установка в Claude Desktop
 
@@ -37,7 +39,7 @@ Git и откройте окно терминала заново.
 После установки Git **полностью закройте Claude Desktop и откройте снова** — иначе он Git
 не увидит.
 
-### Шаг 2. Добавьте скиллы при помощи [claude-plugins](https://github.com/ai-hub-open/claude-plugins)
+### Шаг 2. Добавьте каталог ai-hub-open
 
 1. В Claude Desktop откройте **Settings → Plugins**.
 2. Нажмите **+ → Add marketplace → Add from repository**.
@@ -83,7 +85,7 @@ Git и откройте окно терминала заново.
 | Плагин | Что делает | Репозиторий |
 |---|---|---|
 | `marketing-strategist` | Маркетинговая стратегия до запуска: каналы, бюджет по фазам, KPI, передача в площадочные скиллы | [ai-hub-open/marketing-strategist](https://github.com/ai-hub-open/marketing-strategist) |
-| `yandex-direct-manager` | Создание кампании в Яндекс.Директе от брифа до черновика в кабинете | [ai-hub-open/yandex-direct-manager](https://github.com/ai-hub-open/yandex-direct-manager) |
+| `yandex-direct-manager` | Создание кампании в Яндекс Директе от брифа до черновика в кабинете | [ai-hub-open/yandex-direct-manager](https://github.com/ai-hub-open/yandex-direct-manager) |
 | `yandex-direct-audit` | Аудит, точечные правки и недельное ведение работающих кампаний Директа | [ai-hub-open/yandex-direct-audit](https://github.com/ai-hub-open/yandex-direct-audit) |
 | `vk-ads-manager` | VK Реклама от брифа до залива в кабинет и работы с активной кампанией | [ai-hub-open/vk-ads-manager](https://github.com/ai-hub-open/vk-ads-manager) |
 | `vk-ads-audit` | Аудит и быстрый анализ кабинета VK Рекламы только на чтение → HTML-отчёт с приоритетами | [ai-hub-open/vk-ads-audit](https://github.com/ai-hub-open/vk-ads-audit) |
@@ -241,6 +243,9 @@ https://metrika-mcp.aihub.click.ru/c/<токен click.ru>
 ```
 claude mcp add --scope user --transport http yandex-direct "<адрес коннектора>"
 ```
+
+Адрес вместе с токеном сохранится открытым текстом в `~/.claude.json`: не пересылайте этот файл
+и не кладите его в репозитории — [см. «Безопасность»](#безопасность).
 
 **Проверка.** Попросите: «покажи мои кабинеты», «список кампаний со статусами», «отчёт за 7 дней».
 Это запросы только на чтение — сверьте пару строк с кабинетом.
